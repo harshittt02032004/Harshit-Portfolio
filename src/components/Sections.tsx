@@ -3,6 +3,7 @@
 // Automation, Skills, Education and "Why work with me" sections.
 import { motion } from "framer-motion";
 import { ArrowRight, Award, Check, GraduationCap } from "lucide-react";
+import Image from "next/image";
 import { automation, education, skills, why } from "@/data/content";
 import { crmFlow } from "@/data/projects";
 import { Flow } from "./Flow";
@@ -50,7 +51,10 @@ export function Automation() {
 
         <Reveal className="card mt-6 overflow-hidden p-7 sm:p-10">
           <div aria-hidden className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-cyan/10 blur-3xl" />
-          <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-cyan">CRM workflow</p>
+          <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">CRM workflow</p>
+            <Image src="/crm/highlevel-logo.svg" alt="HighLevel (GoHighLevel)" width={172} height={38} unoptimized className="h-6 w-auto opacity-90" />
+          </div>
           <h3 className="relative mt-3 text-xl font-semibold sm:text-2xl">How a lead moves through the CRM</h3>
           <div className="relative mt-8">
             <Flow steps={crmFlow} direction="horizontal" highlight={2} />
@@ -67,11 +71,11 @@ export function Skills() {
       <div className="container-x">
         <SectionHeading eyebrow="Skills & Technologies" lines={["The Tools and Technologies", "I Work With."]} />
         <StaggerGroup className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {skills.map((g, i) => (
+          {skills.map((g) => (
             <motion.article
               key={g.title}
               variants={fadeUp}
-              className={`card glow-border p-7 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2" : ""}`}
+              className="card glow-border p-7 lg:col-span-2"
             >
               <div className="flex items-center gap-4">
                 <span className="icon-tile">
@@ -119,8 +123,13 @@ export function Education() {
           </Reveal>
 
           <StaggerGroup className="grid gap-4 sm:grid-cols-2">
-            {education.certifications.map((c) => (
-              <motion.article key={c.title} variants={fadeUp} whileHover={{ y: -5 }} className="card glow-border flex flex-col p-6">
+            {education.certifications.map((c, i, all) => (
+              <motion.article
+                key={c.title}
+                variants={fadeUp}
+                whileHover={{ y: -5 }}
+                className={`card glow-border flex flex-col p-6 ${all.length % 2 && i === all.length - 1 ? "sm:col-span-2" : ""}`}
+              >
                 <Award className="h-6 w-6 text-violet" aria-hidden />
                 <h3 className="mt-5 text-base font-semibold leading-snug">{c.title}</h3>
                 <p className="mt-auto pt-4 text-sm text-muted">

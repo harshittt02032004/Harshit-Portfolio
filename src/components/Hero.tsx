@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import { site } from "@/data/site";
@@ -8,11 +8,27 @@ import { Socials } from "./Chrome";
 import { ease } from "./ui";
 
 const lines = ["Building Digital Experiences.", "Automating Business Growth."];
-const tags = ["Website Development", "CRM & Business Automation", "Technology Solutions"];
+const tags = [
+  "Website Development",
+  "CRM & Business Automation",
+  "Technology Solutions",
+];
 const floats = [
-  { label: "Web Development", cls: "-left-3 top-[14%] sm:-left-10", anim: "floaty" },
-  { label: "CRM Automation", cls: "-right-2 top-[44%] sm:-right-9", anim: "floaty-slow" },
-  { label: "Business Solutions", cls: "-left-2 bottom-[12%] sm:-left-12", anim: "floaty" },
+  {
+    label: "Web Development",
+    cls: "-left-3 top-[14%] sm:-left-10",
+    anim: "floaty",
+  },
+  {
+    label: "CRM Automation",
+    cls: "-right-2 top-[44%] sm:-right-9",
+    anim: "floaty-slow",
+  },
+  {
+    label: "Business Solutions",
+    cls: "-left-2 bottom-[12%] sm:-left-12",
+    anim: "floaty",
+  },
 ];
 
 const item = (delay: number) => ({
@@ -22,10 +38,23 @@ const item = (delay: number) => ({
 });
 
 export function Hero() {
+  // Gentle parallax: the portrait drifts and the intro fades as the visitor scrolls away.
+  const { scrollY } = useScroll();
+  const spring = { stiffness: 110, damping: 26, mass: 0.4 };
+  const portraitY = useSpring(
+    useTransform(scrollY, [0, 900], [0, 110]),
+    spring,
+  );
+  const textY = useSpring(useTransform(scrollY, [0, 900], [0, -40]), spring);
+  const fade = useTransform(scrollY, [0, 700], [1, 0.15]);
+
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center pb-24 pt-32 lg:pt-28">
+    <section
+      id="home"
+      className="relative flex min-h-[100svh] items-center pb-24 pt-32 lg:pt-28"
+    >
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-        <div>
+        <motion.div style={{ y: textY, opacity: fade }}>
           <motion.p {...item(0.15)} className="eyebrow">
             Hello, I&apos;m Harshit Pandey
           </motion.p>
@@ -45,15 +74,20 @@ export function Hero() {
             ))}
           </h1>
 
-          <motion.div {...item(0.7)} className="mt-7 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          <motion.div
+            {...item(0.7)}
+            className="mt-7 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:text-lg"
+          >
             <p>
-              I&apos;m a Technology Associate and Freelance Web Developer from India, passionate about building modern
-              websites, streamlining business operations, and creating technology-driven solutions.
+              I&apos;m a Technology Associate and Freelance Web Developer from
+              India, passionate about building modern websites, streamlining
+              business operations, and creating technology-driven solutions.
             </p>
             <p className="text-[0.95rem] sm:text-base">
-              From developing websites for businesses across different industries to managing CRM systems and automation
-              workflows for an international company, I enjoy turning real-world business challenges into practical
-              digital solutions.
+              From developing websites for businesses across different
+              industries to managing CRM systems and automation workflows for an
+              international company, I enjoy turning real-world business
+              challenges into practical digital solutions.
             </p>
           </motion.div>
 
@@ -66,18 +100,30 @@ export function Hero() {
             ))}
           </motion.ul>
 
-          <motion.div {...item(1)} className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div
+            {...item(1)}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
             <a href="#projects" className="btn-primary group">
               Explore My Work
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden
+              />
             </a>
             <a href="#contact" className="btn-ghost group">
               Let&apos;s Discuss a Project
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </a>
           </motion.div>
 
-          <motion.div {...item(1.15)} className="mt-9 flex flex-wrap items-center gap-5">
+          <motion.div
+            {...item(1.15)}
+            className="mt-9 flex flex-wrap items-center gap-5"
+          >
             <Socials />
             <span className="flex items-center gap-2 text-sm text-muted">
               <span className="relative flex h-2 w-2">
@@ -87,7 +133,7 @@ export function Hero() {
               Available now for freelance &amp; full-time work
             </span>
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
@@ -95,31 +141,44 @@ export function Hero() {
           transition={{ duration: 1.1, ease, delay: 0.45 }}
           className="relative mx-auto w-full max-w-[400px] lg:max-w-[430px]"
         >
-          <div aria-hidden className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-blue/30 via-violet/25 to-cyan/10 blur-3xl" />
-          <div className="floaty relative">
-            <div className="relative rounded-[2.2rem] bg-gradient-to-br from-blue/80 via-violet/60 to-cyan/50 p-px shadow-[0_40px_90px_-40px_rgba(61,139,255,0.7)]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(2.2rem-1px)] bg-surface">
-                <Image
-                  src={site.portrait}
-                  alt="Portrait of Harshit Pandey"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 430px, 90vw"
-                  className="object-cover object-top"
-                />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg/85 via-transparent to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl glass px-4 py-3">
-                  <div>
-                    <p className="font-display text-sm font-semibold">Harshit Pandey</p>
-                    <p className="text-xs text-muted">Technology Associate · Web Developer</p>
+          <div
+            aria-hidden
+            className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-blue/30 via-violet/25 to-cyan/10 blur-3xl"
+          />
+          <motion.div style={{ y: portraitY }}>
+            <div className="floaty relative">
+              <div className="relative rounded-[2.2rem] bg-gradient-to-br from-blue/80 via-violet/60 to-cyan/50 p-px shadow-[0_40px_90px_-40px_rgba(61,139,255,0.7)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(2.2rem-1px)] bg-surface">
+                  <Image
+                    src={site.portrait}
+                    alt="Portrait of Harshit Pandey"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 430px, 90vw"
+                    className="object-cover object-top"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-bg/85 via-transparent to-transparent"
+                  />
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl glass px-4 py-3">
+                    <div>
+                      <p className="font-display text-sm font-semibold">
+                        Harshit Pandey
+                      </p>
+                      <p className="text-xs text-muted">
+                        Technology Associate · Web Developer
+                      </p>
+                    </div>
+                    <span className="flex items-center gap-1 text-xs text-muted">
+                      <MapPin className="h-3.5 w-3.5 text-cyan" aria-hidden />{" "}
+                      India
+                    </span>
                   </div>
-                  <span className="flex items-center gap-1 text-xs text-muted">
-                    <MapPin className="h-3.5 w-3.5 text-cyan" aria-hidden /> India
-                  </span>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {floats.map((f, i) => (
             <motion.div
@@ -129,7 +188,9 @@ export function Hero() {
               transition={{ duration: 0.6, ease, delay: 1.1 + i * 0.15 }}
               className={`absolute ${f.cls}`}
             >
-              <span className={`${f.anim} glass flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium shadow-lg shadow-black/40`}>
+              <span
+                className={`${f.anim} glass flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium shadow-lg shadow-black/40`}
+              >
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
                 {f.label}
               </span>

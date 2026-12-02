@@ -58,8 +58,8 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[2.2rem] border border-white/10 bg-surface/80 p-6 sm:p-12 lg:p-16">
-          <div aria-hidden className="orb orb-a -left-24 -top-24 h-80 w-80 bg-blue/25" />
-          <div aria-hidden className="orb orb-b -bottom-32 -right-20 h-96 w-96 bg-violet/25" />
+          <div aria-hidden className="orb orb-a -left-24 -top-24 h-80 w-80 orb-blue" />
+          <div aria-hidden className="orb orb-b -bottom-32 -right-20 h-96 w-96 orb-violet" />
 
           <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>

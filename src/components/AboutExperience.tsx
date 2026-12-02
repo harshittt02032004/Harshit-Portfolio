@@ -187,12 +187,39 @@ export function Experience() {
 
                 {a.key === "crm" && (
                   <div className="mt-8 border-t border-white/[0.07] pt-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">CRM workspace</p>
-                    <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                      {e.crmShots.map((s) => (
-                        <CrmShot key={s.label} {...s} />
-                      ))}
-                    </div>
+                    <a
+                      href="https://www.gohighlevel.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/ghl relative flex flex-col items-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220] p-6 transition-colors hover:border-cyan/40 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+                    >
+                      <span aria-hidden className="absolute -right-16 -top-20 h-56 w-56 rounded-full orb orb-blue" />
+                      <span className="relative">
+                        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-faint">CRM platform</span>
+                        {/* Official HighLevel wordmark — a trademark of HighLevel Inc., shown to identify the platform. */}
+                        <Image
+                          src="/crm/highlevel-logo.svg"
+                          alt="HighLevel (GoHighLevel)"
+                          width={172}
+                          height={38}
+                          unoptimized
+                          className="mt-4 h-9 w-auto transition-transform duration-500 group-hover/ghl:scale-105"
+                        />
+                      </span>
+                      <span className="relative max-w-sm text-sm leading-relaxed text-muted">
+                        The CRM I managed day to day at Can X Global Solutions — pipelines, email and SMS templates,
+                        and follow-up workflows.
+                      </span>
+                    </a>
+                    {e.crmShots.some((s) => s.src) && (
+                      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                        {e.crmShots
+                          .filter((s) => s.src)
+                          .map((s) => (
+                            <CrmShot key={s.label} {...s} />
+                          ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

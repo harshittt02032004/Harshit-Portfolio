@@ -124,6 +124,24 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Interactive logo: a conic gradient ring that keeps turning, faster on hover */
+@property --logo-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes logo-spin {
+  to { --logo-angle: 360deg; }
+}
+.logo-ring {
+  background: conic-gradient(from var(--logo-angle), #2f7bff, #8b5cf6, #38d6ee, #2f7bff);
+  animation: logo-spin 7s linear infinite;
+}
+.logo-ring:hover,
+.logo-ring:hover > .logo-ring {
+  animation-duration: 1.8s;
+}
+
 /* Ambient background */
 @keyframes drift-a {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -133,12 +151,16 @@ html.lenis, html.lenis body { height: auto; }
   0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
   50% { transform: translate3d(-8%, -5%, 0) scale(0.95); }
 }
+/* Soft glows drawn as radial gradients (no blur filter) so they stay cheap while scrolling */
 .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
+  background: radial-gradient(circle closest-side, var(--orb), transparent);
   will-change: transform;
 }
+.orb-blue { --orb: rgb(61 139 255 / 0.2); }
+.orb-violet { --orb: rgb(139 92 246 / 0.18); }
+.orb-cyan { --orb: rgb(56 214 238 / 0.09); }
 .orb-a { animation: drift-a 22s ease-in-out infinite; }
 .orb-b { animation: drift-b 28s ease-in-out infinite; }
 

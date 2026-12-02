@@ -70,7 +70,7 @@ function Card({ p, onOpen }: { p: Project; onOpen: () => void }) {
   return (
     <Reveal
       as="article"
-      className={`card glow-border group flex overflow-hidden transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(61,139,255,0.55)] ${
+      className={`card glow-border group flex overflow-hidden transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(61,139,255,0.55)] ${
         p.wide ? "flex-col md:col-span-2 lg:col-span-3 lg:flex-row" : "flex-col"
       }`}
     >

@@ -12,6 +12,7 @@ import {
   Layers,
   Lightbulb,
   Mail,
+  Network,
   MessageSquare,
   Sparkles,
   Target,
@@ -23,8 +24,8 @@ import type { ReactNode } from "react";
 export const ease = [0.22, 1, 0.36, 1] as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
 };
 
 export const stagger = (gap = 0.08, delay = 0): Variants => ({
@@ -48,10 +49,10 @@ export function Reveal({
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.7, ease, delay }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.95, ease, delay }}
     >
       {children}
     </Tag>
@@ -127,6 +128,7 @@ const icons: Record<string, LucideIcon> = {
   briefcase: Briefcase,
   layers: Layers,
   message: MessageSquare,
+  network: Network,
 };
 
 export function Icon({ name, className = "h-5 w-5" }: { name: string; className?: string }) {

@@ -1,12 +1,13 @@
 "use client";
 
 // Page-level chrome: smooth scrolling, ambient background, custom cursor, navbar, footer.
-import { AnimatePresence, MotionConfig, motion, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useMotionValue, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 import { Mail } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { nav, site } from "@/data/site";
-import { Brand, Monogram, ease } from "./ui";
+import { Logo } from "./Logo";
+import { Brand, ease } from "./ui";
 
 declare global {
   interface Window {
@@ -17,14 +18,9 @@ declare global {
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ anchors: { offset: -80 }, lerp: 0.11 });
+    const lenis = new Lenis({ anchors: { offset: -80 }, lerp: 0.075, wheelMultiplier: 0.9, autoRaf: true });
     window.__lenis = lenis;
-    let raf = requestAnimationFrame(function loop(t) {
-      lenis.raf(t);
-      raf = requestAnimationFrame(loop);
-    });
     return () => {
-      cancelAnimationFrame(raf);
       lenis.destroy();
       window.__lenis = undefined;
     };
@@ -36,9 +32,9 @@ export function Providers({ children }: { children: ReactNode }) {
 export function Ambient() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="orb orb-a -left-[10%] -top-[15%] h-[55vh] w-[55vh] bg-blue/20" />
-      <div className="orb orb-b -right-[12%] top-[20%] h-[60vh] w-[60vh] bg-violet/[0.17]" />
-      <div className="orb orb-a bottom-[-25%] left-[30%] h-[50vh] w-[50vh] bg-cyan/[0.08]" />
+      <div className="orb orb-a -left-[10%] -top-[15%] h-[70vh] w-[70vh] orb-blue" />
+      <div className="orb orb-b -right-[12%] top-[20%] h-[75vh] w-[75vh] orb-violet" />
+      <div className="orb orb-a bottom-[-25%] left-[30%] h-[65vh] w-[65vh] orb-cyan" />
       <div className="grid-fade absolute inset-0" />
     </div>
   );
@@ -78,6 +74,19 @@ export function Cursor() {
       style={{ x: sx, y: sy }}
       animate={{ scale: active ? 1.9 : 1, backgroundColor: active ? "rgba(61,139,255,0.18)" : "rgba(61,139,255,0)" }}
       transition={{ duration: 0.25 }}
+    />
+  );
+}
+
+/** Thin gradient bar showing how far down the page the visitor is. */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
+  return (
+    <motion.div
+      aria-hidden
+      style={{ scaleX }}
+      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-blue via-violet to-cyan"
     />
   );
 }
@@ -122,7 +131,7 @@ export function Navbar() {
     >
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
         <a href="#home" className="flex items-center gap-3" aria-label="Harshit Pandey — home">
-          <Monogram />
+          <Logo />
           <span className="font-display text-sm font-semibold tracking-[0.2em] max-[380px]:hidden">HARSHIT PANDEY</span>
         </a>
 
@@ -255,7 +264,7 @@ export function Footer() {
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <Monogram />
+            <Logo />
             <span className="font-display text-sm font-semibold tracking-[0.2em]">HARSHIT PANDEY</span>
           </div>
           <p className="mt-4 text-sm text-muted">{site.title}</p>

@@ -3,7 +3,7 @@
 export const about = {
   heading: ["More Than Just a Developer.", "A Technology-Driven Problem Solver."],
   paragraphs: [
-    "I'm Harshit Pandey, a technology professional with a background in Computer Science and Data Science and hands-on experience in website development, technical support, CRM management, business automation, and digital operations.",
+    "I'm Harshit Pandey, a technology professional with a background in Computer Science and Data Science and hands-on experience in website development, technical support over chat, voice and email, networking fundamentals, CRM management, business automation, and digital operations.",
     "I recently worked as a Technology Associate at Can X Global Solutions, an international immigration and staffing company based in Surrey, British Columbia, Canada, serving the US and Canadian markets.",
     "During my time at Can X Global Solutions, I worked on developing the company's website, managing its GoHighLevel CRM platform, supporting client onboarding, resolving technical issues, creating automated email and SMS templates, and improving internal business operations.",
     "Alongside my professional experience, I have independently developed websites for multiple clients across different industries, helping businesses establish their online presence, showcase their services, and connect with potential customers.",
@@ -72,10 +72,11 @@ export const experience = {
         "Worked closely with clients during onboarding.",
         "Helped clients understand technical processes and systems.",
         "Resolved technical issues and provided practical solutions.",
-        "Assisted with system-related troubleshooting.",
+        "Provided technical support to users over chat, voice calls, and email.",
+        "Applied networking fundamentals to troubleshoot connectivity and system-related issues.",
         "Coordinated with internal teams to improve operational efficiency.",
       ],
-      tags: ["Client Onboarding", "Troubleshooting", "Technical Support"],
+      tags: ["Client Onboarding", "Chat · Voice · Email Support", "Networking Basics", "Troubleshooting"],
     },
     {
       key: "data",
@@ -92,7 +93,7 @@ export const experience = {
     },
   ],
   // CRM screenshots: add an image to public/crm/ and set `src` (e.g. "/crm/pipeline.png").
-  // While `src` is null an editable placeholder is shown instead — nothing is faked.
+  // Entries whose `src` is null are simply not shown — nothing is faked.
   crmShots: [
     { src: null as string | null, label: "Pipeline view" },
     { src: null as string | null, label: "Email / SMS templates" },
@@ -142,6 +143,7 @@ export const automation = {
       points: [
         "Client onboarding",
         "Technical troubleshooting",
+        "Support via chat, voice and email",
         "Client support",
         "Data organization",
         "Process improvement",
@@ -173,6 +175,11 @@ export const skills = [
     items: ["Python", "Data Structures & Algorithms", "Object-Oriented Programming", "Database Management Systems"],
   },
   {
+    icon: "network",
+    title: "Networking & Technical Support",
+    items: ["TCP/IP", "OSI Model", "DNS & DHCP", "Routing & Switching", "VLANs", "Network Troubleshooting", "Chat, Voice & Email Support"],
+  },
+  {
     icon: "sparkles",
     title: "AI & Productivity",
     items: ["Generative AI", "Large Language Models", "Prompt Engineering", "GitHub", "AI-powered Productivity Tools"],
@@ -188,6 +195,7 @@ export const education = {
     { title: "Generative AI: Introduction to Large Language Models", issuer: "LinkedIn Learning", date: "" },
     { title: "Build with AI: SQL AI Agents in Production", issuer: "LinkedIn Learning", date: "" },
     { title: "SAP S/4HANA Essential Training", issuer: "LinkedIn Learning", date: "April 2026" },
+    { title: "CCNA 1: Introduction to Networks", issuer: "Cisco Networking Academy", date: "" },
   ],
 };
 

@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import { Mail } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { nav, site } from "@/data/site";
-import { Logo } from "./Logo";
+import { Logo, Wordmark } from "./Logo";
 import { Brand, ease } from "./ui";
 
 declare global {
@@ -130,9 +130,9 @@ export function Navbar() {
       }`}
     >
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="#home" className="flex items-center gap-3" aria-label="Harshit Pandey — home">
+        <a href="#home" className="group/brand flex items-center gap-3.5" aria-label="Harshit Pandey — home">
           <Logo />
-          <span className="font-display text-sm font-semibold tracking-[0.2em] max-[380px]:hidden">HARSHIT PANDEY</span>
+          <Wordmark className="max-[380px]:hidden" />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -263,9 +263,9 @@ export function Footer() {
     <footer className="relative border-t border-white/[0.07] bg-surface/40">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <Logo />
-            <span className="font-display text-sm font-semibold tracking-[0.2em]">HARSHIT PANDEY</span>
+          <div className="group/brand flex items-center gap-4">
+            <Logo size={64} />
+            <Wordmark />
           </div>
           <p className="mt-4 text-sm text-muted">{site.title}</p>
           <p className="mt-4 max-w-md font-display text-lg text-ink/90">

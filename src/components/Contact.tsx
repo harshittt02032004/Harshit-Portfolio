@@ -61,7 +61,7 @@ export function Contact() {
           <div aria-hidden className="orb orb-a -left-24 -top-24 h-80 w-80 orb-blue" />
           <div aria-hidden className="orb orb-b -bottom-32 -right-20 h-96 w-96 orb-violet" />
 
-          <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <SectionHeading
                 eyebrow="Contact"
@@ -86,7 +86,7 @@ export function Contact() {
                           <a
                             href={d.href}
                             {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            className="block truncate text-ink transition-colors hover:text-cyan"
+                            className="block break-all text-ink transition-colors hover:text-cyan"
                           >
                             {d.value}
                           </a>

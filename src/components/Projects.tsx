@@ -71,11 +71,11 @@ function Card({ p, onOpen }: { p: Project; onOpen: () => void }) {
     <Reveal
       as="article"
       className={`card glow-border group flex overflow-hidden transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(61,139,255,0.55)] ${
-        p.wide ? "flex-col md:col-span-2 lg:col-span-3 lg:flex-row" : "flex-col"
+        p.half ? "flex-col lg:col-span-3" : "flex-col lg:col-span-2"
       }`}
     >
-      <div className={p.wide ? "lg:w-[52%] lg:shrink-0" : ""}>
-        <Preview p={p} onOpen={onOpen} sizes={p.wide ? "(min-width: 1024px) 620px, 92vw" : "(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw"} />
+      <div>
+        <Preview p={p} onOpen={onOpen} sizes={p.half ? "(min-width: 1024px) 600px, (min-width: 768px) 46vw, 92vw" : "(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw"} />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-center justify-between gap-4">
@@ -446,7 +446,7 @@ export function Projects() {
           <Featured p={featured} onOpen={() => setOpen(featured.slug)} />
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {projects
             .filter((p) => !p.featured)
             .map((p) => (

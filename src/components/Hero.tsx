@@ -51,7 +51,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center pb-24 pt-32 lg:pt-28"
+      className="relative flex min-h-[100svh] items-center overflow-x-clip pb-24 pt-32 lg:pt-28"
     >
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <motion.div style={{ y: textY, opacity: fade }}>

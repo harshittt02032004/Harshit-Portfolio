@@ -19,6 +19,7 @@ html {
   background: #090b10;
   color-scheme: dark;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 
 body {
@@ -26,7 +27,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -140,6 +141,16 @@ html.lenis, html.lenis body { height: auto; }
 .logo-ring:hover,
 .logo-ring:hover > .logo-ring {
   animation-duration: 1.8s;
+}
+
+.wordmark > span {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+  transition-delay: calc(var(--i) * 22ms);
+}
+.group\/brand:hover .wordmark > span {
+  transform: translateY(-3px);
+  color: #9cc2ff;
 }
 
 /* Ambient background */

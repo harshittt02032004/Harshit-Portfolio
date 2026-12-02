@@ -17,6 +17,7 @@ const sites = {
   "bbsm-raebareli": ["https://bbsmraebareli.com", ["", "about", "services", "contact"]],
   "dr-asna-naqvi": ["https://asnanaqvi.com", ["", "about", "services", "contact"]],
   "mannat-framing": ["https://www.mannatframing.ca", ["", "about", "services", "projects", "contact"]],
+  "mann-clinic": ["https://maan-clinic.vercel.app", ["", "about-dr-mohit-jain", "conditions", "faq", "contact"]],
   "canx-global": ["https://canxglobal.com", ["", "about", "services", "contact"]],
 };
 

@@ -24,7 +24,8 @@ export type Project = {
   shots: Shot[];
   related?: string;
   featured?: boolean;
-  wide?: boolean;
+  /** Half-width card on desktop (used for the last row). */
+  half?: boolean;
 };
 
 const shots = (pages: [string, string][]): Shot[] => [
@@ -368,7 +369,50 @@ export const projects: Project[] = [
       ["contact", "Contact"],
     ]),
     related: "Built during my role as Technology Associate — see Experience.",
-    wide: true,
+    half: true,
+  },
+  {
+    slug: "mann-clinic",
+    number: "09",
+    name: "Mann Clinic",
+    category: "Mental Healthcare / Clinic Website",
+    industry: "Mental Healthcare",
+    url: "https://maan-clinic.vercel.app/",
+    summary:
+      "A calm, clearly structured website for Dr. Mohit Jain's psychiatry clinic, helping patients understand conditions and reach the clinic.",
+    overview: [
+      "Designed and developed the website for Mann Clinic, the psychiatry practice of Dr. Mohit Jain in Raebareli.",
+      "The website presents the doctor's profile, the conditions treated, answers to common questions, and clear contact details in a calm, approachable format.",
+    ],
+    objective:
+      "Give the clinic a trustworthy online presence where patients can learn about conditions and find how to reach the doctor.",
+    contribution: [
+      "Website design and development",
+      "Content structure for the doctor profile and condition pages",
+      "Animated, responsive page layouts",
+      "Deployment and launch",
+    ],
+    features: [
+      "Doctor profile, Conditions, FAQ and Contact pages",
+      "Individual pages for the conditions treated",
+      "Clear clinic contact details",
+      "Mobile-friendly responsive design",
+    ],
+    value: [
+      "Professional digital identity for the clinic",
+      "Clear, accessible information on conditions",
+      "Improved patient accessibility",
+      "Easier enquiries",
+    ],
+    tags: ["Mental Healthcare", "Medical Website", "UI/UX", "Responsive Design"],
+    tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Vercel"],
+    shots: shots([
+      ["about-dr-mohit-jain", "About the doctor"],
+      ["conditions", "Conditions"],
+      ["faq", "FAQ"],
+      ["contact", "Contact"],
+    ]),
+    half: true,
   },
 ];
 
